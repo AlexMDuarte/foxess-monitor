@@ -150,6 +150,8 @@ public partial class SettingsWindow : Window
         }
     }
 
+    void CancelClick(object sender, RoutedEventArgs e) => DialogResult = false;
+
     void SaveClick(object s, RoutedEventArgs e)
     {
         if (!TryReadEndpoint(out var u)) return;

@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="FoxESS Monitor"
-        Width="380" Height="620"
+        Width="380" Height="636"
         MinWidth="300" MinHeight="460"
         WindowStyle="None"
         ResizeMode="CanResizeWithGrip"
@@ -25,75 +25,174 @@
     </shell:WindowChrome.WindowChrome>
 
     <Window.Resources>
-        <SolidColorBrush x:Key="WidgetBg" Color="#111927" />
-        <SolidColorBrush x:Key="CardBg" Color="#182330" />
-        <SolidColorBrush x:Key="HeroBg" Color="#192633" />
-        <SolidColorBrush x:Key="BorderColor" Color="#2A3B52" />
-        <SolidColorBrush x:Key="TextPrimary" Color="#F7FAFF" />
-        <SolidColorBrush x:Key="TextMuted" Color="#9BAAC0" />
-        <SolidColorBrush x:Key="SolarGreen" Color="#62E6B2" />
-        <SolidColorBrush x:Key="GridOrange" Color="#F59E0B" />
-        <SolidColorBrush x:Key="BatteryCyan" Color="#38BDF8" />
-
-        <Style x:Key="HeaderButton" TargetType="Button">
-            <Setter Property="Foreground" Value="#C5D1E0"/>
-            <Setter Property="Background" Value="#202C3C"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Width" Value="30"/>
-            <Setter Property="Height" Value="30"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Margin" Value="4,0,0,0"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F5F8FF" />
+        <SolidColorBrush x:Key="TextMuted" Color="#C4CEDF" />
+        <SolidColorBrush x:Key="SolarGreen" Color="#73EDBB" />
+        <SolidColorBrush x:Key="GridOrange" Color="#FFC266" />
+        <SolidColorBrush x:Key="BatteryCyan" Color="#6DD7FF" />
+        <LinearGradientBrush x:Key="GlassSurface" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#E82D3B52" />
+            <GradientStop Offset="0.48" Color="#D51B2A40" />
+            <GradientStop Offset="1" Color="#DC182437" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GlassSheen" StartPoint="0,0" EndPoint="0.85,1">
+            <GradientStop Offset="0" Color="#30FFFFFF" />
+            <GradientStop Offset="0.32" Color="#0FFFFFFF" />
+            <GradientStop Offset="1" Color="#002C3B55" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GlassEdge" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#80FFFFFF" />
+            <GradientStop Offset="0.38" Color="#28FFFFFF" />
+            <GradientStop Offset="1" Color="#0FFFFFFF" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="PanelSurface" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#28FFFFFF" />
+            <GradientStop Offset="1" Color="#10FFFFFF" />
+        </LinearGradientBrush>
+        <RadialGradientBrush x:Key="SolarGlow" Center="0.25,0.15" GradientOrigin="0.18,0.1" RadiusX="1.1" RadiusY="1">
+            <GradientStop Offset="0" Color="#4873EDBB" />
+            <GradientStop Offset="0.55" Color="#1938BDF8" />
+            <GradientStop Offset="1" Color="#05FFFFFF" />
+        </RadialGradientBrush>
+        <RadialGradientBrush x:Key="AmbientMint" Center="0.15,0.1" RadiusX="0.9" RadiusY="0.75">
+            <GradientStop Offset="0" Color="#1B5BE0C0" />
+            <GradientStop Offset="1" Color="#001B2A40" />
+        </RadialGradientBrush>
+        <RadialGradientBrush x:Key="AmbientBlue" Center="0.7,0.8" RadiusX="1" RadiusY="0.9">
+            <GradientStop Offset="0" Color="#204D8CFF" />
+            <GradientStop Offset="1" Color="#001B2A40" />
+        </RadialGradientBrush>
+        <LinearGradientBrush x:Key="PrimaryButtonSurface" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#B9FFDF" />
+            <GradientStop Offset="1" Color="#66DCAF" />
+        </LinearGradientBrush>
+        <DropShadowEffect x:Key="GlassShadow" BlurRadius="34" ShadowDepth="8" Direction="270" Opacity="0.38" Color="#020913" />
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Medium" />
+        </Style>
+        <Style x:Key="FieldHint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="GlassCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="10,9" />
+            <Setter Property="Margin" Value="0,0,0,5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="8">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="checkSurface" Background="#0CFFFFFF" BorderBrush="{StaticResource GlassEdge}" BorderThickness="1" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="21" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="checkBox" Width="17" Height="17" VerticalAlignment="Center" Background="#12FFFFFF" BorderBrush="#65FFFFFF" BorderThickness="1.2" CornerRadius="5">
+                                    <TextBlock x:Name="checkMark" Text="✓" Visibility="Collapsed" Foreground="#0A392B" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#2D3E54"/>
-                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="checkMark" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="checkBox" Property="Background" Value="{StaticResource PrimaryButtonSurface}" />
+                                <Setter TargetName="checkBox" Property="BorderBrush" Value="Transparent" />
                             </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#172230"/>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="checkSurface" Property="Background" Value="#22FFFFFF" />
+                                <Setter TargetName="checkSurface" Property="BorderBrush" Value="#60FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="checkSurface" Property="BorderBrush" Value="{StaticResource SolarGreen}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-
-        <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource HeaderButton}">
+        <Style x:Key="HeaderButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#E8F4FF" />
+            <Setter Property="Background" Value="#22FFFFFF" />
+            <Setter Property="BorderBrush" Value="{StaticResource GlassEdge}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="5,0,0,0" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" CornerRadius="8">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                            <Border CornerRadius="9" IsHitTestVisible="False">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="0" Color="#28FFFFFF" />
+                                        <GradientStop Offset="0.5" Color="#08FFFFFF" />
+                                        <GradientStop Offset="1" Color="#00000000" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#E53E3E"/>
-                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                                <Setter TargetName="btnBorder" Property="Background" Value="#3DFFFFFF" />
+                                <Setter TargetName="btnBorder" Property="BorderBrush" Value="#90FFFFFF" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="btnBorder" Property="Background" Value="#9B2C2C"/>
+                                <Setter TargetName="btnBorder" Property="Background" Value="#15FFFFFF" />
+                                <Setter TargetName="btnBorder" Property="RenderTransform">
+                                    <Setter.Value><ScaleTransform ScaleX="0.94" ScaleY="0.94" /></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="btnBorder" Property="BorderBrush" Value="{StaticResource SolarGreen}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+        <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource HeaderButton}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C7E95B5B" />
+                    <Setter Property="BorderBrush" Value="#50FF9E9E" />
+                    <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#D9B33D4A" />
+                </Trigger>
+            </Style.Triggers>
         </Style>
     </Window.Resources>
 
-    <Border CornerRadius="16"
-            BorderBrush="{StaticResource BorderColor}"
+    <Border CornerRadius="28"
+            BorderBrush="{StaticResource GlassEdge}"
             BorderThickness="1"
-            Background="{StaticResource WidgetBg}"
+            Background="{StaticResource GlassSurface}"
+            Effect="{StaticResource GlassShadow}"
             Padding="18"
             SnapsToDevicePixels="True"
             ClipToBounds="True">
         <Grid>
+            <!-- Light pools and a curved rim suggest liquid without distorting the readings. -->
+            <Ellipse Width="300" Height="270" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-100,-100,0,0" Fill="{StaticResource AmbientMint}" IsHitTestVisible="False" />
+            <Ellipse Width="330" Height="300" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-140,-110" Fill="{StaticResource AmbientBlue}" IsHitTestVisible="False" />
+            <Border Background="{StaticResource GlassSheen}" CornerRadius="28" IsHitTestVisible="False" Margin="-18" />
+            <Path Data="M 14,0 L 350,0 A 28,28 0 0 1 362,12 L 362,34" Stroke="#50FFFFFF" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Top" HorizontalAlignment="Stretch" IsHitTestVisible="False" Margin="-16,-16,-16,0" />
+            <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -103,8 +202,9 @@
             </Grid.RowDefinitions>
 
             <!-- 1. HEADER -->
-            <Grid Background="Transparent"
+            <Grid Background="#0CFFFFFF"
                   Cursor="SizeAll"
+                  Padding="0,0,0,10"
                   ToolTip="Arraste para mover o widget"
                   PreviewMouseLeftButtonDown="HeaderDrag">
                 <Grid.ColumnDefinitions>
@@ -115,7 +215,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="32" Height="32" CornerRadius="10" Background="#263D70" Margin="0,0,10,0" Padding="5">
+                    <Border Width="34" Height="34" CornerRadius="11" Background="{StaticResource PanelSurface}" BorderBrush="{StaticResource GlassEdge}" BorderThickness="1" Margin="0,0,10,0" Padding="5">
                         <Image Source="/Assets/foxess.png" Stretch="Uniform"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center">
@@ -131,10 +231,10 @@
 
             <!-- 2. HERO: PRODUÇÃO SOLAR -->
             <Border Grid.Row="1"
-                    Background="{StaticResource HeroBg}"
-                    BorderBrush="#253549"
+                    Background="{StaticResource SolarGlow}"
+                    BorderBrush="{StaticResource GlassEdge}"
                     BorderThickness="1"
-                    CornerRadius="16"
+                    CornerRadius="22"
                     Padding="16"
                     Margin="0,16,0,0">
                 <Grid>
@@ -152,16 +252,16 @@
 
                         <!-- Badges: Demo Mode & Self-Sufficiency -->
                         <WrapPanel Margin="0,4,0,0">
-                            <Border x:Name="DemoBadge" Background="#332A15" CornerRadius="6" Padding="6,2" Margin="0,0,6,0">
+                            <Border x:Name="DemoBadge" Background="#30FFC266" BorderBrush="#28FFE1A8" BorderThickness="1" CornerRadius="8" Padding="6,2" Margin="0,0,6,0">
                                 <TextBlock x:Name="DemoLabel" Text="MODO DEMONSTRAÇÃO" Foreground="#F4C66A" FontSize="9" FontWeight="SemiBold"/>
                             </Border>
-                            <Border x:Name="SufficiencyBadge" Background="#1B352E" CornerRadius="6" Padding="6,2">
+                            <Border x:Name="SufficiencyBadge" Background="#2773EDBB" BorderBrush="#2873EDBB" BorderThickness="1" CornerRadius="8" Padding="6,2">
                                 <TextBlock x:Name="SufficiencyLabel" Text="☀️ 100% Solar" Foreground="{StaticResource SolarGreen}" FontSize="9" FontWeight="SemiBold"/>
                             </Border>
                         </WrapPanel>
                     </StackPanel>
 
-                    <Border Grid.Column="1" Width="44" Height="44" CornerRadius="12" Background="#1D3830" VerticalAlignment="Center">
+                    <Border Grid.Column="1" Width="46" Height="46" CornerRadius="15" Background="{StaticResource PanelSurface}" BorderBrush="{StaticResource GlassEdge}" BorderThickness="1" VerticalAlignment="Center">
                         <TextBlock Text="⚡" Foreground="{StaticResource SolarGreen}" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                 </Grid>
@@ -175,14 +275,14 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Border Background="{StaticResource CardBg}" BorderBrush="#202F40" BorderThickness="1" CornerRadius="12" Padding="12">
+                <Border Background="{StaticResource PanelSurface}" BorderBrush="{StaticResource GlassEdge}" BorderThickness="1" CornerRadius="18" Padding="12">
                     <StackPanel>
                         <TextBlock Text="String 1 (PV1)" Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="Medium"/>
                         <TextBlock x:Name="Pv1Value" Text="0.00 kW" Foreground="{StaticResource TextPrimary}" FontSize="16" FontWeight="SemiBold" Margin="0,3,0,0"/>
                     </StackPanel>
                 </Border>
 
-                <Border Grid.Column="2" Background="{StaticResource CardBg}" BorderBrush="#202F40" BorderThickness="1" CornerRadius="12" Padding="12">
+                <Border Grid.Column="2" Background="{StaticResource PanelSurface}" BorderBrush="{StaticResource GlassEdge}" BorderThickness="1" CornerRadius="18" Padding="12">
                     <StackPanel>
                         <TextBlock Text="String 2 (PV2)" Foreground="{StaticResource TextMuted}" FontSize="9" FontWeight="Medium"/>
                         <TextBlock x:Name="Pv2Value" Text="0.00 kW" Foreground="{StaticResource TextPrimary}" FontSize="16" FontWeight="SemiBold" Margin="0,3,0,0"/>
@@ -191,7 +291,7 @@
             </Grid>
 
             <!-- 4. METRICS LIST (Casa, Rede, Bateria, Produção Hoje) -->
-            <Border Grid.Row="3" Background="{StaticResource CardBg}" BorderBrush="#202F40" BorderThickness="1" CornerRadius="14" Padding="14,12" Margin="0,10,0,0">
+            <Border Grid.Row="3" Background="{StaticResource PanelSurface}" BorderBrush="{StaticResource GlassEdge}" BorderThickness="1" CornerRadius="22" Padding="14,12" Margin="0,10,0,0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
@@ -213,7 +313,7 @@
                     </StackPanel>
                     <TextBlock x:Name="LoadValue" Grid.Column="1" Text="—" Foreground="{StaticResource TextPrimary}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
 
-                    <Separator Grid.Row="1" Grid.ColumnSpan="2" Background="#1E2A3A" Margin="0,6"/>
+                    <Separator Grid.Row="1" Grid.ColumnSpan="2" Background="#1AFFFFFF" Margin="0,6"/>
 
                     <!-- Rede Elétrica -->
                     <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center">
@@ -221,7 +321,7 @@
                     </StackPanel>
                     <TextBlock x:Name="GridValue" Grid.Row="2" Grid.Column="1" Text="—" Foreground="{StaticResource SolarGreen}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
 
-                    <Separator Grid.Row="3" Grid.ColumnSpan="2" Background="#1E2A3A" Margin="0,6"/>
+                    <Separator Grid.Row="3" Grid.ColumnSpan="2" Background="#1AFFFFFF" Margin="0,6"/>
 
                     <!-- Bateria & SoC -->
                     <StackPanel Grid.Row="4" VerticalAlignment="Center">
@@ -237,8 +337,8 @@
 
                     <!-- Mini SoC Progress Bar -->
                     <Grid Grid.Row="5" Grid.ColumnSpan="2" Margin="20,4,0,8" SizeChanged="SocBarTrack_SizeChanged">
-                        <Border x:Name="SocBarTrack" Height="4" CornerRadius="2" Background="#263447" HorizontalAlignment="Stretch"/>
-                        <Border x:Name="SocBarFill" Height="4" CornerRadius="2" Background="{StaticResource SolarGreen}" HorizontalAlignment="Left" Width="0"/>
+                        <Border x:Name="SocBarTrack" Height="6" CornerRadius="3" Background="#20FFFFFF" BorderBrush="#14FFFFFF" BorderThickness="1" HorizontalAlignment="Stretch"/>
+                        <Border x:Name="SocBarFill" Height="6" CornerRadius="3" Background="{StaticResource SolarGreen}" HorizontalAlignment="Left" Width="0"/>
                     </Grid>
 
                     <!-- Produção Hoje & Mês -->
@@ -251,7 +351,7 @@
             </Border>
 
             <!-- 5. STATUS BAR & REFRESH -->
-            <Border Grid.Row="4" Background="{StaticResource CardBg}" BorderBrush="#202F40" BorderThickness="1" CornerRadius="12" Padding="12,10" Margin="0,10,0,0">
+            <Border Grid.Row="4" Background="{StaticResource PanelSurface}" BorderBrush="{StaticResource GlassEdge}" BorderThickness="1" CornerRadius="18" Padding="12,10" Margin="0,10,0,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -271,6 +371,7 @@
                     <Button x:Name="RefreshBtn" Grid.Column="1" Content="↻" Click="RefreshClick" ToolTip="Atualizar agora (F5)" Style="{StaticResource HeaderButton}" VerticalAlignment="Center"/>
                 </Grid>
             </Border>
+            </Grid>
         </Grid>
     </Border>
 </Window>

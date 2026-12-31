@@ -173,6 +173,10 @@ public partial class MainWindow : Window
         if (e.ChangedButton != MouseButton.Left || e.ButtonState != MouseButtonState.Pressed || e.OriginalSource is not DependencyObject source)
             return;
 
+        var hit = InputHitTest(e.GetPosition(this));
+        if (hit is System.Windows.Shapes.Shape)
+            return;
+
         while (source is not null)
         {
             if (source is System.Windows.Controls.Primitives.ButtonBase) return;
